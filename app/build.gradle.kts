@@ -54,6 +54,14 @@ dependencies {
     // Bridges Google Play Services Task<T> APIs to Kotlin Coroutines (.await())
     implementation(libs.kotlinx.coroutines.play.services)
 
+    // Koin libs
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.android)
+    implementation(libs.koin.compose)
+    implementation(libs.koin.compose.viewmodel)
+    implementation(libs.koin.compose.viewmodel.navigation)
+
+
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
