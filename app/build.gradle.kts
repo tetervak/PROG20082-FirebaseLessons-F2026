@@ -50,6 +50,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
+    implementation(libs.androidx.compose.material.icons.core)
+    implementation(libs.androidx.compose.material.icons.extended)
+
     // Firebase BoM manages versions for all Firebase libraries
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
