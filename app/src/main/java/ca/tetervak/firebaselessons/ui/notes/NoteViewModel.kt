@@ -1,5 +1,6 @@
 package ca.tetervak.firebaselessons.ui.notes
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -42,6 +43,7 @@ class NoteViewModel(
                 }
                 .onFailure { error ->
                     _uiState.update { it.copy(isLoading = false, errorMessage = error.localizedMessage) }
+                    Log.e(TAG, "loadNotes: ${error.localizedMessage}")
                 }
         }
     }
@@ -55,6 +57,7 @@ class NoteViewModel(
                 .onSuccess { loadNotes() }
                 .onFailure { error ->
                     _uiState.update { it.copy(errorMessage = error.localizedMessage) }
+                    Log.e(TAG, "addNote: ${error.localizedMessage}")
                 }
         }
     }
@@ -65,7 +68,12 @@ class NoteViewModel(
                 .onSuccess { loadNotes() }
                 .onFailure { error ->
                     _uiState.update { it.copy(errorMessage = error.localizedMessage) }
+                    Log.e(TAG, "deleteNote: ${error.localizedMessage}")
                 }
         }
+    }
+
+    companion object{
+        const val TAG = "NoteViewModel"
     }
 }
