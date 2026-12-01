@@ -1,4 +1,4 @@
-package ca.tetervak.firebaselessons.domain.repository
+package ca.tetervak.firebaselessons.data.repository
 
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 
 import ca.tetervak.firebaselessons.domain.model.AuthUser
+import ca.tetervak.firebaselessons.domain.repository.AuthRepository
 
 class FirebaseAuthRepository(
     private val auth: FirebaseAuth
