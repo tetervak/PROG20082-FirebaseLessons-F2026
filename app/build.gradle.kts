@@ -54,6 +54,9 @@ dependencies {
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
 
+    // Firestore lib
+    implementation(libs.firebase.firestore)
+
     // Bridges Google Play Services Task<T> APIs to Kotlin Coroutines (.await())
     implementation(libs.kotlinx.coroutines.play.services)
 
