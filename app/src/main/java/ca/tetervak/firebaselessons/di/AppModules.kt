@@ -1,7 +1,7 @@
 package ca.tetervak.firebaselessons.di
 
 import ca.tetervak.firebaselessons.domain.repository.AuthRepository
-import ca.tetervak.firebaselessons.domain.repository.FirebaseAuthRepository
+import ca.tetervak.firebaselessons.data.repository.FirebaseAuthRepository
 import ca.tetervak.firebaselessons.ui.auth.AuthViewModel
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
