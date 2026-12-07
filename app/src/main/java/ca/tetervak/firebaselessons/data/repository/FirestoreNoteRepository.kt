@@ -10,6 +10,9 @@ import ca.tetervak.firebaselessons.data.model.toDomainModel
 import ca.tetervak.firebaselessons.data.model.toDto
 import ca.tetervak.firebaselessons.domain.model.Note
 import ca.tetervak.firebaselessons.domain.repository.NoteRepository
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
 
 class FirestoreNoteRepository(
     private val firestore: FirebaseFirestore
@@ -17,18 +20,27 @@ class FirestoreNoteRepository(
 
     private val notesCollection = firestore.collection("notes")
 
-    override suspend fun getNotes(userId: String): Result<List<Note>> {
-        return try {
-            val snapshot = notesCollection
-                .whereEqualTo("userId", userId)
-                .orderBy("updatedAt", Query.Direction.DESCENDING)
-                .get()
-                .await()
+    override fun observeNotes(userId: String): Flow<List<Note>> = callbackFlow {
+        val query = notesCollection
+            .whereEqualTo("userId", userId)
+            .orderBy("updatedAt", Query.Direction.DESCENDING)
 
-            val notes = snapshot.toObjects<NoteDto>().map { it.toDomainModel() }
-            Result.success(notes)
-        } catch (e: Exception) {
-            Result.failure(e)
+        val registration = query.addSnapshotListener { snapshot, error ->
+            if (error != null) {
+                // Propagates Firestore errors (e.g., PERMISSION_DENIED) to the Flow collector
+                close(error)
+                return@addSnapshotListener
+            }
+
+            if (snapshot != null) {
+                val notes = snapshot.toObjects<NoteDto>().map { it.toDomainModel() }
+                trySend(notes)
+            }
+        }
+
+        // Detaches the listener when the collector stops collecting (e.g., app backgrounded)
+        awaitClose {
+            registration.remove()
         }
     }
 

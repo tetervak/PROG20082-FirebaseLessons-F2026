@@ -57,12 +57,6 @@ fun NotesScreen(
             TopAppBar(
                 title = { Text("My Notes") },
                 actions = {
-                    IconButton(onClick = viewModel::loadNotes) {
-                        Icon(
-                            imageVector = Icons.Default.Refresh,
-                            contentDescription = "Refresh notes"
-                        )
-                    }
                     IconButton(onClick = onSignOut) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ExitToApp,
